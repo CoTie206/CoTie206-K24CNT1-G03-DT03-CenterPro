@@ -1,39 +1,34 @@
-﻿# CENTERPRO – HỆ THỐNG QUẢN LÝ TRUNG TÂM ĐÀO TẠO CNTT
+﻿# CenterPro – Hệ thống quản lý trung tâm đào tạo CNTT
 
-## 1. Giới thiệu
+CenterPro hỗ trợ quản lý giảng viên, phòng học, lớp học và lịch giảng dạy; giảng viên gửi đề xuất lịch, nhân viên xử lý đề xuất và hệ thống kiểm tra xung đột lịch/phòng.
 
-CenterPro là hệ thống quản lý trung tâm đào tạo Công nghệ thông tin, được xây dựng nhằm hỗ trợ quản lý giảng viên, phòng học, lớp học và lịch giảng dạy.
+## Công nghệ
 
-Hệ thống giúp đơn giản hóa quá trình quản lý và sắp xếp lịch học, đồng thời hỗ trợ kiểm tra xung đột lịch giảng viên và phòng học.
+- Backend: ASP.NET Core MVC trên .NET 10, C# và Entity Framework Core.
+- Giao diện: Razor, Bootstrap 5, jQuery và React 19 (Vite) cho trang lịch React.
+- Cơ sở dữ liệu: Microsoft SQL Server; xác thực và phân quyền bằng ASP.NET Core Identity.
 
-## 2. Công nghệ sử dụng
+## Yêu cầu
 
-- **Backend:** ASP.NET Core MVC, C#
-- **Frontend:** HTML, CSS, JavaScript, Bootstrap 5, jQuery
-- **Database:** Microsoft SQL Server
-- **ORM:** Entity Framework Core
-- **Xác thực và phân quyền:** ASP.NET Core Identity
+- Windows với .NET 10 SDK để chạy từ mã nguồn, hoặc .NET 10 ASP.NET Core Runtime để chạy gói publish.
+- Microsoft SQL Server. Mặc định dự án dùng SQL Server LocalDB tại (localdb)\MSSQLLocalDB.
+- Node.js/npm chỉ cần khi sửa và build giao diện React.
 
-## 3. Chức năng chính
+## Chạy từ mã nguồn
 
-- Quản lý giảng viên.
-- Quản lý phòng học.
-- Quản lý lớp học.
-- Giảng viên gửi đề xuất lịch giảng dạy.
-- Nhân viên quản lý tiếp nhận và xử lý đề xuất.
-- Kiểm tra xung đột lịch giảng viên.
-- Kiểm tra xung đột phòng học.
-- Quản lý tài khoản và phân quyền người dùng.
+1. Clone repository:
 
-## 4. Các vai trò sử dụng
+   git clone https://github.com/CoTie206/CoTie206-K24CNT1-G03-DT03-CenterPro.git
 
-| Vai trò | Quyền sử dụng |
-|---|---|
-| Administrator | Quản lý hệ thống và tài khoản |
-| Lecturer | Xem thông tin lớp học và gửi đề xuất lịch |
-| TrainingStaff | Quản lý lớp học, giảng viên, phòng học và xử lý đề xuất lịch |
+2. Đảm bảo SQL Server đang chạy. Nếu cần, đặt biến môi trường ConnectionStrings__CenterPro để thay connection string trong appsettings.json.
+3. Mở terminal tại thư mục dự án và chạy:
 
-## 5. Tài khoản đăng nhập demo
+   dotnet restore CenterPro.sln
+   dotnet run --project CenterPro.Web
+
+4. Mở http://127.0.0.1:5080. Khi khởi động, ứng dụng tự áp dụng EF Core migrations và tạo vai trò cùng dữ liệu mẫu. Không cần chạy script SQL thủ công trên database mới.
+
+## Tài khoản demo
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -43,80 +38,54 @@ Hệ thống giúp đơn giản hóa quá trình quản lý và sắp xếp lị
 | Lecturer – Nghiêm Văn Trọng | trong@centerpro.local | Lecturer@12345 |
 | Training Staff | staff@centerpro.local | Staff@12345 |
 
-Lưu ý: Đây là các tài khoản demo phục vụ học tập, kiểm thử và trải nghiệm hệ thống.
+Tài khoản khởi tạo khi chạy bằng launch profile Development. Mật khẩu demo chỉ dùng trong môi trường học tập.
 
-## 6. Hướng dẫn cài đặt
+## React và dữ liệu API
 
-**Bước 1: Clone dự án**
+Trang Lịch React lấy dữ liệu lớp học từ /api/lophoc và lịch giảng dạy từ /api/lichhoc. Hai API yêu cầu đăng nhập vai trò TrainingStaff hoặc Administrator. React kết hợp dữ liệu để lọc theo lớp, ngày, từ khóa và hiển thị thống kê.
 
-```bash
-git clone https://github.com/CoTie206/CoTie206-K24CNT1-G03-DT03-CenterPro.git
-```
+Để build lại bundle trên Windows PowerShell:
 
-**Bước 2: Mở dự án**
+   cd CenterPro.Web/ClientApp
+   npm.cmd ci
+   npm.cmd run build
 
-Mở file Solution (`.sln`) bằng Visual Studio.
+Bundle production được tạo trong CenterPro.Web/wwwroot/react.
 
-**Bước 3: Cấu hình cơ sở dữ liệu**
+## Tạo gói chạy thử Windows
 
-- Cài đặt Microsoft SQL Server.
-- Mở SQL Server Management Studio (SSMS).
-- Thực hiện script SQL trong thư mục `database`.
-- Kiểm tra và cấu hình chuỗi kết nối trong `appsettings.json` cho phù hợp với máy tính.
+Trong thư mục gốc dự án, chạy:
 
-**Bước 4: Khôi phục thư viện**
+   dotnet publish CenterPro.Web/CenterPro.Web.csproj -c Release -o artifacts/CenterPro-Demo
+   Copy-Item run-demo.cmd artifacts/CenterPro-Demo/run-demo.cmd
+   Copy-Item README.md artifacts/CenterPro-Demo/README.md
+   Copy-Item docs/BAO_CAO_TUAN_7_HOANG_ANH.md artifacts/CenterPro-Demo/BAO_CAO_TUAN_7_HOANG_ANH.md
+   Compress-Archive -Path artifacts/CenterPro-Demo -DestinationPath artifacts/CenterPro-Demo.zip -Force
 
-Mở Terminal tại thư mục dự án và chạy:
+Cài .NET 10 ASP.NET Core Runtime và SQL Server LocalDB trên máy chạy thử, giải nén ZIP rồi chạy run-demo.cmd. Ứng dụng tạo/cập nhật schema bằng migrations khi khởi động.
 
-```bash
-dotnet restore
-```
+## Vai trò
 
-**Bước 5: Chạy chương trình**
+| Vai trò | Chức năng chính |
+|---|---|
+| Administrator | Quản lý hệ thống và tài khoản |
+| TrainingStaff | Quản lý lớp, giảng viên, phòng và xử lý đề xuất lịch |
+| Lecturer | Xem thông tin liên quan và gửi đề xuất lịch |
 
-Chọn project `CenterPro.Web` làm Startup Project, sau đó nhấn `F5` hoặc chạy:
+## Cấu trúc dự án
 
-```bash
-dotnet run --project CenterPro.Web
-```
+- CenterPro.Web: ứng dụng ASP.NET Core MVC và API.
+- CenterPro.Web/ClientApp: mã nguồn React/Vite.
+- database/CenterPro.Data: domain, DbContext và EF Core migrations.
+- database/CSDL_CenterPro.sql: script SQL tham khảo.
+- docs: báo cáo bàn giao.
+- artifacts/CenterPro-Demo: gói publish tạo theo hướng dẫn.
 
-## 7. Cấu trúc dự án
+## Nhóm thực hiện
 
-```text
-CenterPro/
-│
-├── CenterPro.Web/
-│   ├── Controllers/
-│   ├── Views/
-│   ├── Models/
-│   ├── wwwroot/
-│   └── Program.cs
-│
-├── database/
-│   ├── CenterPro.Data/
-│   │   ├── Domain/
-│   │   ├── Infrastructure/
-│   │   └── Migrations/
-│   ├── CSDL_CenterPro.sql
-│   └── README.md
-│
-└── README.md
-```
+Đề tài DT03 – Hệ thống quản lý trung tâm đào tạo CNTT (CenterPro), lớp K24CNT1, Trường Đại học Nguyễn Trãi.
 
-## 8. Nhóm thực hiện
-
-**Đề tài:** DT03 – Hệ thống quản lý trung tâm đào tạo CNTT (CenterPro).
-
-**Nhóm thực hiện:**
 - Hoàng Công Tiến
 - Phạm Văn Thái
 - Nghiêm Văn Trọng
 - Vũ Hoàng Anh
-
-**Lớp:** K24CNT1
-
-**Trường:** Đại học Nguyễn Trãi
-
-## 9. Mục đích dự án
-
-Dự án được thực hiện nhằm vận dụng kiến thức lập trình web, xây dựng cơ sở dữ liệu và phân tích thiết kế hệ thống vào một sản phẩm thực tế phục vụ học tập.
