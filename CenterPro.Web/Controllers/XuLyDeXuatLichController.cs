@@ -1,6 +1,7 @@
 ﻿
 using CenterPro.Data.Domain;
 using CenterPro.Data.Infrastructure;
+using CenterPro.Web.Infrastructure;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -78,7 +79,9 @@ public sealed class XuLyDeXuatLichController(CenterProDbContext db) : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        if (deXuat.ThoiGianKetThucDeXuat <= deXuat.ThoiGianBatDauDeXuat)
+        if (!QuyTacLichHoc.KhoangThoiGianHopLe(
+                deXuat.ThoiGianBatDauDeXuat,
+                deXuat.ThoiGianKetThucDeXuat))
         {
             TempData["Error"] = "Thời gian đề xuất không hợp lệ.";
             return RedirectToAction(nameof(Index));

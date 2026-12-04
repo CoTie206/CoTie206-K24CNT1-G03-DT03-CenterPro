@@ -1,0 +1,40 @@
+@using CenterPro.Web.Models
+@model IReadOnlyList<LichCaNhanItem>
+@{
+    ViewData["Title"] = "Lịch dạy của tôi";
+}
+
+<div class="mb-3">
+    <h1 class="h2 mb-1">Lịch dạy của tôi</h1>
+    <p class="text-muted mb-0">Các lịch chính thức thuộc những lớp được phân công cho tài khoản của bạn.</p>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Lớp học</th>
+                    <th>Phòng học</th>
+                    <th>Bắt đầu</th>
+                    <th>Kết thúc</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TenLopHoc</td>
+                        <td>@item.TenPhongHoc</td>
+                        <td>@item.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.ThoiGianKetThuc.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="4" class="text-center text-muted py-4">Bạn chưa có lịch dạy chính thức.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
