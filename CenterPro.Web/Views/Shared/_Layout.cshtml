@@ -85,6 +85,9 @@
                     @if (User.IsInRole("Lecturer"))
                     {
                         <li class="nav-item">
+                            <a class="nav-link" asp-controller="LichCaNhan" asp-action="Index">Lịch dạy của tôi</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="DeXuatLich"
                                asp-action="Index">
